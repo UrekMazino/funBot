@@ -1,0 +1,179 @@
+{
+  "fees": {
+    "perp_taker": 0.0005,
+    "perp_maker": 0.0002,
+    "spot_taker": 0.001,
+    "spot_maker": 0.0008
+  },
+  "rt_fee_taker_pct": 0.3,
+  "rt_fee_maker_pct": 0.2,
+  "slippage_per_fill_by_tier_pct": {
+    "btc_eth": 0.01,
+    "top10": 0.03,
+    "top25": 0.08
+  },
+  "basis_assumption_pct": {
+    "average": 0.1,
+    "conservative": 0.2
+  },
+  "basis_note": "backtest uses REAL settlement prices for basis PnL; assumption is sensitivity only",
+  "gate_model": "ALL-TAKER + tiered slippage (conservative; maker = sensitivity)",
+  "per_contract": {
+    "ETH-USDT-SWAP": {
+      "tier": "btc_eth",
+      "rt_taker_slip_pct": 0.34,
+      "rt_maker_slip_pct": 0.24,
+      "spot_available": true
+    },
+    "BTC-USDT-SWAP": {
+      "tier": "btc_eth",
+      "rt_taker_slip_pct": 0.34,
+      "rt_maker_slip_pct": 0.24,
+      "spot_available": true
+    },
+    "BEAT-USDT-SWAP": {
+      "tier": "top10",
+      "rt_taker_slip_pct": 0.42,
+      "rt_maker_slip_pct": 0.32,
+      "spot_available": false
+    },
+    "SOL-USDT-SWAP": {
+      "tier": "top10",
+      "rt_taker_slip_pct": 0.42,
+      "rt_maker_slip_pct": 0.32,
+      "spot_available": true
+    },
+    "XAU-USDT-SWAP": {
+      "tier": "top10",
+      "rt_taker_slip_pct": 0.42,
+      "rt_maker_slip_pct": 0.32,
+      "spot_available": false
+    },
+    "ZEC-USDT-SWAP": {
+      "tier": "top10",
+      "rt_taker_slip_pct": 0.42,
+      "rt_maker_slip_pct": 0.32,
+      "spot_available": true
+    },
+    "HYPE-USDT-SWAP": {
+      "tier": "top10",
+      "rt_taker_slip_pct": 0.42,
+      "rt_maker_slip_pct": 0.32,
+      "spot_available": true
+    },
+    "WLD-USDT-SWAP": {
+      "tier": "top10",
+      "rt_taker_slip_pct": 0.42,
+      "rt_maker_slip_pct": 0.32,
+      "spot_available": true
+    },
+    "DOGE-USDT-SWAP": {
+      "tier": "top10",
+      "rt_taker_slip_pct": 0.42,
+      "rt_maker_slip_pct": 0.32,
+      "spot_available": true
+    },
+    "LAB-USDT-SWAP": {
+      "tier": "top10",
+      "rt_taker_slip_pct": 0.42,
+      "rt_maker_slip_pct": 0.32,
+      "spot_available": false
+    },
+    "XRP-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "H-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": false
+    },
+    "HMSTR-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "PEPE-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "ALLO-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "CRV-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "NEAR-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "ADA-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "SUI-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "BNB-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "FIL-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "BCH-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "LINK-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "XLM-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    },
+    "TON-USDT-SWAP": {
+      "tier": "top25",
+      "rt_taker_slip_pct": 0.62,
+      "rt_maker_slip_pct": 0.52,
+      "spot_available": true
+    }
+  },
+  "no_spot_excluded": [
+    "BEAT-USDT-SWAP",
+    "XAU-USDT-SWAP",
+    "LAB-USDT-SWAP",
+    "H-USDT-SWAP"
+  ]
+}
