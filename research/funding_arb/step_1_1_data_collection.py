@@ -92,12 +92,16 @@ def collect_contract(c: OkxPublicClient, inst: dict) -> dict:
                 w.writerow([r["fundingTime"], r["fundingRate"], r.get("realizedRate", "")])
     report["funding_rows"] = sum(1 for _ in f_path.open()) - 1
 
-    # perp 8H candles (confirmed only)
+    def _at_funding_hour(ts_ms: int) -> bool:
+        return datetime.fromtimestamp(ts_ms / 1000, timezone.utc).hour in FUNDING_TIMES_UTC
+
+    # perp candles at funding settlements (4H bars filtered to 00/08/16 UTC —
+    # OKX has no 8H bar; delta recorded in okx_client.py)
     p_path = PERP_DIR / f"{inst_id}.csv"
     if not p_path.exists():
-        rows = paginate_to_cutoff(lambda a: c.candles_8h_page(inst_id, a),
+        rows = paginate_to_cutoff(lambda a: c.candles_4h_page(inst_id, a),
                                   lambda r: int(r[0]))
-        rows = [r for r in rows if r[8] == "1"]
+        rows = [r for r in rows if r[8] == "1" and _at_funding_hour(int(r[0]))]
         rows.sort(key=lambda r: int(r[0]))
         with p_path.open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
@@ -106,12 +110,14 @@ def collect_contract(c: OkxPublicClient, inst: dict) -> dict:
                 w.writerow([r[0], r[1], r[2], r[3], r[4], r[5]])
     report["perp_rows"] = sum(1 for _ in p_path.open()) - 1
 
-    # index 8H candles (basis leg)
+    # index candles at funding settlements (basis leg)
     i_path = INDEX_DIR / f"{uly}.csv"
     if uly and not i_path.exists():
-        rows = paginate_to_cutoff(lambda a: c.index_candles_8h_page(uly, a),
+        rows = paginate_to_cutoff(lambda a: c.index_candles_4h_page(uly, a),
                                   lambda r: int(r[0]))
-        rows = [r for r in rows if r[5] == "1"] if rows and len(rows[0]) > 5 else rows
+        if rows and len(rows[0]) > 5:
+            rows = [r for r in rows if r[5] == "1"]
+        rows = [r for r in rows if _at_funding_hour(int(r[0]))]
         rows.sort(key=lambda r: int(r[0]))
         with i_path.open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)

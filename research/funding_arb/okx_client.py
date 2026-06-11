@@ -87,14 +87,20 @@ class OkxPublicClient:
             p["after"] = str(after_ms)
         return self.get("/api/v5/public/funding-rate-history", p)
 
-    def candles_8h_page(self, inst_id: str, after_ms: int | None) -> list:
-        p = {"instId": inst_id, "bar": "8H", "limit": "100"}
+    # NOTE (plan-vs-API delta, recorded): OKX has no 8H bar (51000 Parameter
+    # bar error; valid bars jump 6H -> 12H). We fetch 4H (UTC-aligned,
+    # verified live) and the collection step filters to bars opening at the
+    # funding settlement hours (00/08/16 UTC) — one price row per settlement,
+    # same downstream schema the plan specified.
+
+    def candles_4h_page(self, inst_id: str, after_ms: int | None) -> list:
+        p = {"instId": inst_id, "bar": "4H", "limit": "100"}
         if after_ms:
             p["after"] = str(after_ms)
         return self.get("/api/v5/market/history-candles", p)
 
-    def index_candles_8h_page(self, index_id: str, after_ms: int | None) -> list:
-        p = {"instId": index_id, "bar": "8H", "limit": "100"}
+    def index_candles_4h_page(self, index_id: str, after_ms: int | None) -> list:
+        p = {"instId": index_id, "bar": "4H", "limit": "100"}
         if after_ms:
             p["after"] = str(after_ms)
         return self.get("/api/v5/market/history-index-candles", p)
