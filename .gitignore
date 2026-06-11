@@ -1,0 +1,11 @@
+# data is regenerable from public endpoints; metadata (small artifacts) IS committed
+research/funding_arb/data/funding_rates/
+research/funding_arb/data/perp_prices/
+research/funding_arb/data/index_prices/
+research/funding_arb/logs/
+research/funding_arb/analysis/equity_curves/
+
+__pycache__/
+*.pyc
+.venv/
+.env
